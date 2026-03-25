@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<title>ASG</title>
+<style>
+
+body {
+  margin: 0;
+  font-family: 'regular', sans-serif;
+  direction: rtl;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'medium', sans-serif;
+}
+
+/* الهيدر */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  color: #1e3a8a; /* أزرق */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  z-index: 999;
+}
+
+/* الشمال */
+.left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu-icon {
+  font-size: 26px;
+  cursor: pointer;
+  color: #1e3a8a;
+}
+
+/* القائمة */
+.dropdown {
+  position: absolute;
+  top: 70px;
+  left: 20px;
+  background: white;
+  padding: 15px;
+  display: none;
+  flex-direction: column;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.dropdown a {
+  color: #1e3a8a;
+  text-decoration: none;
+  padding: 8px 0;
+}
+
+.dropdown a:hover {
+  color: #60a5fa;
+}
+
+/* النص */
+.center {
+  display: flex;
+  gap: 30px;
+}
+
+.center a {
+  color: #1e3a8a;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.center a:hover {
+  color: #60a5fa;
+}
+
+/* اللوجو */
+.right img {
+  height: 40px;
+  background: hsl(0, 0%, 4%);
+}
+/* اللوجو */
+.logo {
+  margin-left: 35px; /* المسافة بين اللوجو والنص الوسط */
+}
+
+.logo img {
+  height: 50px;
+  display: block;
+}
+/* اللغة */
+.lang {
+  position: relative;
+  cursor: pointer;
+  color: #1e3a8a;
+}
+
+/* قائمة اللغة */
+.lang-menu {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  display: none;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.lang-menu a {
+  display: block;
+  color: #1e3a8a;
+  text-decoration: none;
+  padding: 5px;
+}
+
+.lang-menu a:hover {
+  color: #60a5fa;
+}
+
+/* تظهر */
+.lang:hover .lang-menu {
+  display: block;
+}
+.header-box {
+  background-color: oklab(87.69500000000001% -0.01493 -0.05776); /* بيبي بلو */
+  padding: 50px 40px;
+  border-radius: 15px;
+
+  text-align: right; /* يخلي النص شمال */
+}
+/* H4 */
+.header-box h4 {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 10px;
+}
+/* H1 */
+.header-box h1 {
+  font-size: 36px;
+  color: #2563eb; /* أزرق */
+  font-weight: bold;
+}
+
+
+.footer {
+  background-color: lab(54.51% 13.91 -61.82 / 0.982); /* أزرق فاتح */
+  padding: 40px 20px;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+/* اللوجو */
+.footer-logo img {
+  width: 120px;
+}
+
+/* المنتصف - اللينكات */
+.footer-links {
+  display: flex;
+  gap: 40px; /* المسافة بين العمودين */
+  flex: 1;
+  justify-content: center;
+}
+
+.footer-links-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: hsl(250, 94%, 48%);
+}
+
+/* اليمين - Address & Email */
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: left;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.contact-item .icon {
+  font-size: 20px;
+  margin-top: 3px;
+}
+
+.contact-item h4 {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  margin-bottom: 3px;
+  font-size: 16px;
+}
+
+.contact-item p {
+  font-weight: 400;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Responsive للموبايل */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-links-column {
+    margin-bottom: 15px;
+  }
+
+  .footer-contact {
+    text-align: left;
+  }
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* الصورة */
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* الطبقة الشفافة */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* النص */
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+}
+
+.hero-text h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  font-weight: 400;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  line-height: 1.4;
+  font-weight: bold;
+}
+
+/* 📱 موبايل + تابلت */
+@media (max-width: 768px) {
+
+  .hero {
+    height: 70vh;
+  }
+
+  .hero-text {
+    width: 90%;
+    padding: 0 10px;
+  }
+
+  .hero-text h3 {
+    font-size: 16px;
+  }
+
+  .hero-text h1 {
+    font-size: 26px;
+    line-height: 1.3;
+  }
+}
+
+/* 📱 موبايل صغير */
+@media (max-width: 480px) {
+
+  .hero {
+    height: 60vh;
+  }
+
+  .hero-text h1 {
+    font-size: 22px;
+  }
+
+  .hero-text h3 {
+    font-size: 14px;
+  }
+}
+
+
+.about-section {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 50px 20px;
+  text-align: right;
+  flex-wrap: wrap;
+}
+
+/* الكلام */
+.content {
+  flex: 1;
+  max-width: 600px;
+}
+
+.content h2 {
+  font-size: 36px;
+  color: #2a6edb;
+}
+
+.content p {
+  margin: 20px 0;
+  color: #555;
+  line-height: 1.6;
+}
+
+.learn-more {
+  padding: 12px 30px;
+  background-color: #2a6edb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* الصورة الدائرية */
+.image-circle {
+  flex: 1;
+  max-width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.image-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 📱 تابلت */
+@media (max-width: 768px) {
+  .about-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .content {
+    max-width: 100%;
+  }
+
+  .content h2 {
+    font-size: 28px;
+  }
+
+  .content p {
+    font-size: 15px;
+  }
+
+  .image-circle {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+/* 📱 موبايل */
+@media (max-width: 480px) {
+  .content h2 {
+    font-size: 24px;
+  }
+
+  .content p {
+    font-size: 14px;
+  }
+
+  .learn-more {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .image-circle {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+
+.section {
+  background-color: hwb(218 28% 2%);
+  text-align: center;
+  padding: 60px 20px;
+}
+
+/* الكروت */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+/* شكل الكارت */
+.card {
+  background: #fff;
+  min-width: 220px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px #fafafa;
+  padding-bottom: 15px;
+  transition: 0.3s;
+  flex-shrink: 0; /* مهم عشان السكرول يشتغل صح */
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 10px 20px #f5f4f4;
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+/* الزرار */
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 15px;
+  background-color: hsl(220, 68%, 51%);
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: hsl(224, 85%, 49%);
+}
+
+/* 📱 تابلت */
+@media (max-width: 768px) {
+  .section {
+    padding: 40px 15px;
+  }
+
+  .card {
+    min-width: 180px;
+  }
+
+  .card img {
+    height: 130px;
+  }
+}
+
+/* 📱 موبايل */
+@media (max-width: 480px) {
+  .card {
+    min-width: 160px;
+  }
+
+  .card img {
+    height: 120px;
+  }
+
+  .btn {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+}
+
+/* السكشن */
+.custom-section {
+  position: relative;
+  background: url('148281.jpg') center center no-repeat;
+  background-size: cover;
+  width: 100%;
+  min-height: 100vh; /* يخلي الارتفاع مناسب للشاشة */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* الطبقة */
+.custom-section .overlay {
+  position: absolute; /* مهم جداً */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffffde;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* المحتوى */
+.custom-section .content {
+  position: relative; /* عشان يظهر فوق الطبقة */
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  width: 100%;
+  gap: 50px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* الأعمدة */
+.custom-section .text-side,
+.custom-section .image-side {
+  flex: 1 1 45%;
+  min-width: 300px;
+}
+
+/* النص */
+.custom-section .text-side h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+  color: hsl(229, 98%, 43%);
+}
+
+.custom-section .text-side p {
+  font-size: 1.2em;
+  margin-bottom: 20px;
+}
+
+/* الصورة */
+.custom-section .image-side img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 📱 موبايل */
+@media (max-width: 768px) {
+
+  .custom-section {
+    min-height: auto; /* مهم عشان ميشدش لفوق */
+    padding: 40px 15px;
+  }
+
+  .custom-section .overlay {
+    position: relative; /* نرجعها طبيعي */
+    height: auto;
+  }
+
+  .custom-section .content {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .custom-section .text-side,
+  .custom-section .image-side {
+    flex: 1 1 100%;
+    min-width: 100%;
+    text-align: center;
+  }
+
+  .custom-section .text-side h1 {
+    font-size: 2.2em;
+  }
+
+  .custom-section .text-side p {
+    font-size: 1em;
+  }
+}
+
+/* 📱 موبايل صغير */
+@media (max-width: 480px) {
+  .custom-section .text-side h1 {
+    font-size: 1.8em;
+  }
+}
+
+
+/* السكشن كله */
+.card-section {
+  background-color: #e6f0ff; /* بيبي بلو */
+  padding: 50px 20px;
+  text-align: center;
+}
+
+/* الصورة */
+.image-box {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.image-box img {
+  width: 100%;
+  max-width: 600px; /* حجم مناسب */
+  border-radius: 15px;
+  border: 4px solid #2563eb; /* إطار */
+  object-fit: cover;
+}
+
+/* المحتوى */
+.content-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* النص */
+.text {
+  flex: 1;
+  text-align: right;
+}
+
+.text h5 {
+  font-size: 16px;
+  color: #777;
+}
+
+.text h1 {
+  font-size: 32px;
+  color: #2563eb;
+  margin: 10px 0;
+}
+
+.text p {
+  font-size: 15px;
+  color: #444;
+}
+
+/* الزرار */
+.button-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn {
+  background-color: #2563eb;
+  color: #fff;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #1e40af;
+}
+
+/* 📱 تابلت */
+@media (max-width: 768px) {
+  .content-box {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .text {
+    text-align: center;
+  }
+
+  .text h1 {
+    font-size: 26px;
+  }
+
+  .image-box img {
+    max-width: 400px;
+  }
+}
+
+/* 📱 موبايل */
+@media (max-width: 480px) {
+  .text h1 {
+    font-size: 22px;
+  }
+
+  .text p {
+    font-size: 13px;
+  }
+
+  .image-box img {
+    max-width: 300px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 10px;
+  }
+}
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header class="navbar">
+
+  <!-- الشمال -->
+  <div class="left">
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+    
+    <div class="dropdown" id="menu">
+      <a href="index1.html">الرئسية</a>
+      <a href="adout1.html">نبذة عنا </a>
+      <a href="Products1.html">المنتجات </a>
+      <a href="industries1.html">الصناعات </a>
+      <a href="Project1.html">المشاريع</a>
+      <a href="quality1.html">الجودة</a>
+    </div>
+
+
+    <!-- اللغة -->
+    <div class="lang">
+      🌐
+      <div class="lang-menu">
+      <a href="index1.html">العربية</a>
+        <a href="index.html">الانجليزية</a>
+    </div>
+  </div>
+  </div>
+  <!-- النص في النص -->
+  <div class="center">
+    <a href="caseers1.html">الوظائف</a>
+    <a href="Contactus1.html">اتصل بنا</a>
+    <a href="faq1.html">التعليمات</a>
+  </div>
+
+  <!-- اليمين -->
+    <div class="container">
+            <!-- اللوجو ناحية اليسار -->
+            <div class="logo">
+                <img src="logo.png" alt="شعار الموقع">
+            </div>
+
+</header>
+
+
+<div class="hero">
+
+  <!-- الصورة -->
+  <img src="ChatGPT Image Mar 22, 2026, 10_33_43 AM.png" alt="bg">
+
+  <!-- طبقة شفافة -->
+  <div class="overlay"></div>
+
+  <!-- النص -->
+  <div class="hero-text">
+    <h3>شركة ASG للصناعات الهندسية</h3>
+    <h1>ابتكار مستقبل<br>الصناعات الهندسية</h1>
+  </div>
+
+</div>
+
+<section class="about-section">
+  <div class="content">
+    <h4>من هي مجموعة ASG؟</h4>
+    <h2>مستقبل الصناعات الهندسية</h2>
+    <p>
+    تأسست شركة ASG للصناعات الهندسية في مصر عام ٢٠٠٢. بدأنا بخط إنتاج ألماني متكامل لتصنيع قنوات التكييف والتهوية الحلزونية الدائرية وملحقاتها. ومع مرور الوقت، توسعت تشكيلة منتجاتنا لتشمل مجموعة واسعة من المنتجات، مثل قنوات التكييف والتهوية (دائرية ومستطيلة) المصنوعة من الفولاذ الأسود، والفولاذ المجلفن، والفولاذ المقاوم للصدأ، والألومنيوم، بالإضافة إلى مخارج الهواء، والمخمدات، وكاتمات الصوت، وصناديق التوصيل، ووحدات التحكم في تدفق الهواء المتغير (VAV)، وسخانات القنوات. كما ننتج أنظمة إدارة الكابلات (صواني الكابلات، وسلالم الكابلات، وقنوات الكابلات الرئيسية).
+    </p>
+    <button class="learn-more">يتعلم اكثر</button>
+  </div>
+
+  <div class="image-circle">
+    <img src="who-we-are.webp" alt="Engineer at work">
+  </div>
+</section>
+
+<div class="section">
+    <h1 style="color: white;">المنتجات المميزة</h1>
+   <p style="color: white;">
+    متخصص في تصنيع جميع معدات تكييف الهواء المركزي بما في ذلك حوامل الصفائح المعدنية وقنوات الكابلات
+    </p>
+
+    <div class="cards"> <!-- مهم جداً -->
+        
+        <div class="card">
+            <img src="WhatsApp Image 2026-03-22 at 12.54.46 PM.jpeg">
+            <h3>قنوات مستطيلة</h3>
+            <p>مستطيل مصمم بخبرة</p>
+                <p>توفر القنوات هواءً فائق الجودة </p>
+                 <p> التوزيع في نظام التدفئة والتهوية وتكييف الهواء</p>
+                 <br><br>
+            <a href="product1.html" class="btn">يتعلم اكثر</a>
+        </div>
+
+        <div class="card">
+            <img src="WhatsApp Image 2026-03-22 at 12.54.45 PM.jpeg">
+            <h3>وصلات مجاري الهواء</h3>
+            <p>تجهيزات مجاري هواء عالية الجودة</p>
+                <p> لنظام التدفئة والتهوية وتكييف الهواء</p>
+                <br><br><br>
+            <a href="product2.html" class="btn">يتعلم اكثر</a>
+        </div>
+
+        <div class="card">
+            <img src="WhatsApp Image 2026-03-22 at 12.54.45 PM (1).jpeg">
+            <h3>دعامات القنوات ....</h3>
+            <p>دعامة قوية للقنوات و</p>
+            <p> علاقات مصممة لتثبيتها بإحكام تعليق ودعم الجولة</p>
+            <p>قنوات مستطيلة في أنظمة التدفئة 
+                والتهوية وتكييف الهواء </p>
+            <br>
+            <a href="product3.html" class="btn">يتعلم اكثر</a>
+        </div>
+
+        <div class="card">
+            <img src="WhatsApp Image 2026-03-22 at 12.54.45 PM (2).jpeg">
+            <h3>فولاذ طري مقاوم للحريق</h3>
+            <p>قنوات فولاذية خفيفة مقاومة للحريق</p>
+            <P> مقاومة عالية للحرارة 
+          مجاري الهواء التي تمنع الانتشار</P>
+          <P>من الحرائق والدخان في أنظمة التدفئة والتهوية وتكييف الهواء </p>
+       <br>
+            <a href="product4.html" class="btn">يتعلم اكثر</a>
+        </div>
+
+        <div class="card">
+            <img src="WhatsApp Image 2026-03-22 at 12.54.45 PM (3).jpeg">
+            <h3>مخمدات التحكم في مستوى الصوت</h3>
+            <p> مخمدات مصممة بدقة هندسية 
+              مصممة للتنظيم و </p> 
+                <p>موازنه تدفق الهواء في أنظمة التدفئة والتهوية وتكييف الهواء</p>
+                <br>
+            <a href="product5.html" class="btn">يتعلم اكثر</a>
+        </div>
+
+    </div>
+</div>
+
+<section class="custom-section">
+  <div class="overlay">
+    <div class="content">
+      <div class="text-side">
+        <h6>الصناعات</h6>
+       <b> <h2>تشمل خبرتنا الهندسية مجموعة واسعة من الصناعات </h2></b>
+        <p>تقديم حلول مبتكرة مصممة خصيصاً للتحديات الفريدة لكل قطاع</p>
+        <ul class="two-columns">
+            <li>أنظمة التدفئة والتهوية وتكييف الهواء</li>
+          <li> بناء</li>
+          <li> المباني التجارية</li>
+          <li> المنشآت الصناعية </li>
+        </ul>
+        <a href="target-page.html" class="btn">يتعلم اكثر</a>
+      </div>
+      <div class="image-side">
+        <img src="logo.png" alt="صورة توضيحية">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card-section">
+  <!-- الصورة -->
+  <div class="image-box">
+    <img src="Banner.webp" alt="">
+  </div>
+  <!-- المحتوى -->
+  <div class="content-box">
+    <!-- النص (شمال) -->
+    <div class="text">
+      <h5>الإنجازات الرئيسية</h5>
+      <h1>معالم بارزة تُحدد إرثنا الهندسي</h1>
+      <p>
+       ISO 9001, ISO 14001, ISO 18001.
+      </p>
+    </div>
+    <!-- الزرار (يمين) -->
+    <div class="button-box">
+      <a href="page2.html" class="btn">ييتعلم اكثر</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="header-box">
+  <h4>احصل على عرض سعر مخصص</h4>
+  <h1>ابدأ رحلتك الهندسية</h1>
+</section>
+<script>
+function toggleMenu() {
+  const menu = document.getElementById("menu");
+  menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+}
+</script>
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- اللوجو (شمال) -->
+    <div class="footer-logo">
+      <img src="logo.png" alt="Logo">
+    </div>
+
+    <!-- اللينكات (منتصف) -->
+    <div class="footer-links">
+
+      <!-- الصف الأول -->
+      <div class="footer-links-column">
+        <a href="index1.html">الرئسية</a>
+        <a href="adout1.html">معلومات عنا</a>
+        <a href="Products1.html">المنتجات</a>
+        <a href="industries1.html">الصناعات</a>
+        <a href="Project1.html">المشاريع</a>
+        <a href="quality1.html">الجوده/a>
+      </div>
+
+      <!-- الصف الثاني -->
+      <div class="footer-links-column">
+        <a href="caseers1.html">الوظائف</a>
+        <a href="Contactus1.html">اتصل بينا</a>
+        <a href="faq1.html">التعليمات</a>
+      </div>
+
+    </div>
+
+    <!-- العنوان والإيميل (يمين) -->
+    <div class="footer-contact">
+
+         <!-- Address -->
+      <div class="contact-item">
+        <span class="icon">📍</span>
+        <div>
+          <h4>العنوان</h4>
+          <p>المدينة الصناعية بجمصة المرحلة الربعة قطعه 27 ك</p>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="contact-item">
+        <span class="icon">✉️</span>
+        <div>
+          <h4>الايميل</h4>
+          <p>info@asgegy.com</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+
+
+
+
+
+
